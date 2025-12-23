@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数独游戏 - Sudoku Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 登录/注册界面 -->
+        <div id="auth-container" class="screen active">
+            <div class="auth-box">
+                <h1 class="logo">
+                    <i class="fas fa-th"></i>
+                    <span>数独游戏</span>
+                </h1>
+                
+                <!-- 登录表单 -->
+                <div id="login-form" class="auth-form active">
+                    <h2>登录</h2>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="login-username" placeholder="用户名" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="密码" required>
+                    </div>
+                    <button id="login-btn" class="btn-primary">登录</button>
+                    <p class="auth-switch">还没有账号？<a href="#" id="show-register">立即注册</a></p>
+                </div>
+                
+                <!-- 注册表单 -->
+                <div id="register-form" class="auth-form">
+                    <h2>注册</h2>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="register-username" placeholder="用户名" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-password" placeholder="密码" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-confirm-password" placeholder="确认密码" required>
+                    </div>
+                    <button id="register-btn" class="btn-primary">注册</button>
+                    <p class="auth-switch">已有账号？<a href="#" id="show-login">立即登录</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 主菜单界面 -->
+        <div id="menu-container" class="screen">
+            <header class="header">
+                <div class="user-info">
+                    <div class="avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="user-details">
+                        <div class="username" id="menu-username">玩家</div>
+                        <div class="points">
+                            <i class="fas fa-coins"></i>
+                            <span id="user-points">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <button id="language-btn" class="btn-icon" title="语言设置">
+                        <i class="fas fa-language"></i>
+                    </button>
+                    <button id="help-btn" class="btn-icon" title="游戏说明">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                    <button id="logout-btn" class="btn-icon" title="退出登录">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <main class="menu-content">
+                <h1 class="game-title">数独游戏</h1>
+                
+                <div class="menu-section">
+                    <h2>游戏模式</h2>
+                    <div class="menu-grid">
+                        <button class="menu-card" data-difficulty="easy">
+                            <div class="card-icon">
+                                <i class="fas fa-smile"></i>
+                            </div>
+                            <h3>初级</h3>
+                            <p>适合新手</p>
+                            <div class="reward">+5 积分</div>
+                        </button>
+                        
+                        <button class="menu-card" data-difficulty="normal">
+                            <div class="card-icon">
+                                <i class="fas fa-meh"></i>
+                            </div>
+                            <h3>中级</h3>
+                            <p>有一定挑战</p>
+                            <div class="reward">+10 积分</div>
+                        </button>
+                        
+                        <button class="menu-card" data-difficulty="hard">
+                            <div class="card-icon">
+                                <i class="fas fa-frown"></i>
+                            </div>
+                            <h3>高级</h3>
+                            <p>需要思考</p>
+                            <div class="reward">+15 积分</div>
+                        </button>
+                        
+                        <button class="menu-card" data-difficulty="expert">
+                            <div class="card-icon">
+                                <i class="fas fa-dizzy"></i>
+                            </div>
+                            <h3>专家</h3>
+                            <p>极具挑战</p>
+                            <div class="reward">+20 积分</div>
+                        </button>
+                        
+                        <button class="menu-card special" id="custom-sudoku-btn">
+                            <div class="card-icon">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <h3>自定义</h3>
+                            <p>创建自己的数独</p>
+                        </button>
+                        
+                        <button class="menu-card special" id="special-sudoku-btn">
+                            <div class="card-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3>趣味数独</h3>
+                            <p>特殊规则挑战</p>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="menu-section">
+                    <h2>统计与成就</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-trophy"></i>
+                            <div class="stat-value" id="total-games">0</div>
+                            <div class="stat-label">总游戏数</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-medal"></i>
+                            <div class="stat-value" id="achievements">0</div>
+                            <div class="stat-label">成就</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <div class="stat-value" id="best-time">--:--</div>
+                            <div class="stat-label">最佳时间</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="stat-value" id="win-rate">0%</div>
+                            <div class="stat-label">完成率</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-section">
+                    <button class="menu-btn" id="leaderboard-btn">
+                        <i class="fas fa-crown"></i>
+                        排行榜
+                    </button>
+                </div>
+            </main>
+        </div>
+        
+        <!-- 游戏界面 -->
+        <div id="game-container" class="screen">
+            <header class="game-header">
+                <button id="back-to-menu-btn" class="btn-icon">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                
+                <div class="game-info">
+                    <div class="difficulty" id="game-difficulty">初级</div>
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="game-timer">00:00</span>
+                    </div>
+                </div>
+                
+                <div class="game-actions">
+                    <button id="hint-btn" class="btn-icon" title="使用提示 (消耗1积分)">
+                        <i class="fas fa-lightbulb"></i>
+                        <span class="hint-cost">-1</span>
+                    </button>
+                    <button id="notes-btn" class="btn-icon" title="笔记模式">
+                        <i class="fas fa-pencil-alt"></i>
+                    </button>
+                    <button id="pause-btn" class="btn-icon" title="暂停游戏">
+                        <i class="fas fa-pause"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <main class="game-content">
+                <div class="game-layout">
+                    <div class="sudoku-board-container">
+                        <div id="sudoku-board" class="sudoku-board"></div>
+                    </div>
+                    
+                    <div class="number-pad">
+                        <div class="number-pad-grid">
+                            <button class="number-btn" data-number="1">1</button>
+                            <button class="number-btn" data-number="2">2</button>
+                            <button class="number-btn" data-number="3">3</button>
+                            <button class="number-btn" data-number="4">4</button>
+                            <button class="number-btn" data-number="5">5</button>
+                            <button class="number-btn" data-number="6">6</button>
+                            <button class="number-btn" data-number="7">7</button>
+                            <button class="number-btn" data-number="8">8</button>
+                            <button class="number-btn" data-number="9">9</button>
+                        </div>
+                        <button class="number-btn erase" data-number="0">
+                            <i class="fas fa-eraser"></i>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- 自定义数独界面 -->
+        <div id="custom-container" class="screen">
+            <header class="custom-header">
+                <button id="back-to-menu-from-custom" class="btn-icon">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1>自定义数独</h1>
+            </header>
+            
+            <main class="custom-content">
+                <div class="custom-board-container">
+                    <div id="custom-sudoku-board" class="sudoku-board custom-board"></div>
+                </div>
+                
+                <div class="custom-controls">
+                    <div class="number-pad">
+                        <button class="number-btn" data-number="1">1</button>
+                        <button class="number-btn" data-number="2">2</button>
+                        <button class="number-btn" data-number="3">3</button>
+                        <button class="number-btn" data-number="4">4</button>
+                        <button class="number-btn" data-number="5">5</button>
+                        <button class="number-btn" data-number="6">6</button>
+                        <button class="number-btn" data-number="7">7</button>
+                        <button class="number-btn" data-number="8">8</button>
+                        <button class="number-btn" data-number="9">9</button>
+                        <button class="number-btn erase" data-number="0">
+                            <i class="fas fa-eraser"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="custom-actions">
+                        <button id="clear-board-btn" class="btn-secondary">
+                            <i class="fas fa-trash"></i>
+                            清空棋盘
+                        </button>
+                        <button id="validate-board-btn" class="btn-secondary">
+                            <i class="fas fa-check-circle"></i>
+                            校验棋盘
+                        </button>
+                        <button id="play-custom-btn" class="btn-primary">
+                            <i class="fas fa-play"></i>
+                            开始游戏
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="custom-info">
+                    <p>点击格子并选择数字来创建你自己的数独谜题。确保每个数字在每行、每列和每个3x3方格中只出现一次。</p>
+                </div>
+            </main>
+        </div>
+        
+        <!-- 游戏说明界面 -->
+        <div id="help-container" class="screen">
+            <header class="help-header">
+                <button id="close-help-btn" class="btn-icon">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h1>游戏说明</h1>
+            </header>
+            
+            <main class="help-content">
+                <section class="help-section">
+                    <h2>数独规则</h2>
+                    <p>数独是一种逻辑游戏，目标是在9×9的网格中填入数字，使得：</p>
+                    <ul>
+                        <li>每行包含数字1-9，不重复</li>
+                        <li>每列包含数字1-9，不重复</li>
+                        <li>每个3×3的小方格包含数字1-9，不重复</li>
+                    </ul>
+                </section>
+                
+                <section class="help-section">
+                    <h2>游戏操作</h2>
+                    <ul>
+                        <li>点击空格子选中</li>
+                        <li>点击数字按钮填入数字</li>
+                        <li>使用橡皮擦按钮清除数字</li>
+                        <li>开启笔记模式可以记录候选数字</li>
+                    </ul>
+                </section>
+                
+                <section class="help-section">
+                    <h2>积分系统</h2>
+                    <ul>
+                        <li>完成初级难度：+5积分</li>
+                        <li>完成中级难度：+10积分</li>
+                        <li>完成高级难度：+15积分</li>
+                        <li>完成专家难度：+20积分</li>
+                        <li>使用提示功能：-1积分</li>
+                    </ul>
+                </section>
+                
+                <section class="help-section">
+                    <h2>成就系统</h2>
+                    <p>完成特定挑战可以解锁成就，例如：</p>
+                    <ul>
+                        <li>连续完成10局游戏</li>
+                        <li>不使用提示完成专家难度</li>
+                        <li>在5分钟内完成一局游戏</li>
+                    </ul>
+                </section>
+            </main>
+        </div>
+        
+        <!-- 排行榜界面 -->
+        <div id="leaderboard-container" class="screen">
+            <header class="leaderboard-header">
+                <button id="close-leaderboard-btn" class="btn-icon">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h1>排行榜</h1>
+            </header>
+            
+            <main class="leaderboard-content">
+                <div class="leaderboard-tabs">
+                    <button class="tab-btn active" data-tab="points">积分排行</button>
+                    <button class="tab-btn" data-tab="games">游戏数排行</button>
+                    <button class="tab-btn" data-tab="time">最佳时间</button>
+                </div>
+                
+                <div class="leaderboard-list">
+                    <div class="leaderboard-tab-content active" id="points-tab">
+                        <!-- 动态生成积分排行榜 -->
+                    </div>
+                    <div class="leaderboard-tab-content" id="games-tab">
+                        <!-- 动态生成游戏数排行榜 -->
+                    </div>
+                    <div class="leaderboard-tab-content" id="time-tab">
+                        <!-- 动态生成最佳时间排行榜 -->
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- 语言设置弹窗 -->
+        <div id="language-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>语言设置</h2>
+                    <button id="close-language-modal" class="btn-icon">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="language-options">
+                        <button class="language-option active" data-lang="zh-CN">
+                            <span class="flag">🇨🇳</span>
+                            <span>简体中文</span>
+                        </button>
+                        <button class="language-option" data-lang="zh-TW">
+                            <span class="flag">🇹🇼</span>
+                            <span>繁体中文</span>
+                        </button>
+                        <button class="language-option" data-lang="en">
+                            <span class="flag">🇺🇸</span>
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 游戏完成弹窗 -->
+        <div id="game-complete-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>恭喜完成！</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="complete-stats">
+                        <div class="stat">
+                            <i class="fas fa-clock"></i>
+                            <span id="complete-time">00:00</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-coins"></i>
+                            <span id="complete-points">+0</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-lightbulb"></i>
+                            <span id="complete-hints">0 次提示</span>
+                        </div>
+                    </div>
+                    <div class="complete-actions">
+                        <button id="play-again-btn" class="btn-primary">再玩一局</button>
+                        <button id="back-to-menu-from-complete" class="btn-secondary">返回菜单</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 暂停游戏弹窗 -->
+        <div id="pause-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>游戏暂停</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="pause-actions">
+                        <button id="resume-btn" class="btn-primary">继续游戏</button>
+                        <button id="restart-btn" class="btn-secondary">重新开始</button>
+                        <button id="quit-btn" class="btn-secondary">退出游戏</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 提示弹窗 -->
+        <div id="toast" class="toast"></div>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/sudoku.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/custom.js"></script>
+    <script src="js/leaderboard.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/special-sudoku.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

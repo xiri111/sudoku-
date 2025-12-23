@@ -1,0 +1,1528 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #6366f1;
+    --secondary-color: #8b5cf6;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --dark-color: #1f2937;
+    --light-color: #f3f4f6;
+    --border-color: #e5e7eb;
+    --text-color: #374151;
+    --text-light: #6b7280;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9fafb;
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+/* 应用容器 */
+#app {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 屏幕切换 */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    overflow-y: auto;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 按钮样式 */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover {
+    background-color: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background-color: white;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-secondary:hover {
+    background-color: var(--light-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-icon {
+    background-color: transparent;
+    color: var(--text-color);
+    border: none;
+    border-radius: var(--radius-md);
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+}
+
+.btn-icon:hover {
+    background-color: var(--light-color);
+    color: var(--primary-color);
+}
+
+.btn-icon i {
+    font-size: 1.25rem;
+}
+
+/* 登录/注册界面 */
+#auth-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.auth-box {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: var(--shadow-lg);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.auth-form {
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+.auth-form h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--dark-color);
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.input-group i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: var(--text-light);
+}
+
+.auth-switch a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* 主菜单界面 */
+#menu-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background-color: white;
+    padding: 1rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: var(--light-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+}
+
+.avatar i {
+    font-size: 1.5rem;
+}
+
+.user-details .username {
+    font-weight: 600;
+    font-size: 1.125rem;
+}
+
+.user-details .points {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--warning-color);
+    font-weight: 500;
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.menu-content {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.game-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.menu-section {
+    margin-bottom: 2rem;
+}
+
+.menu-section h2 {
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.menu-card {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    border: 2px solid transparent;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.menu-card.special {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.menu-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.menu-card p {
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+.reward {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--success-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 0.875rem;
+    display: inline-block;
+}
+
+.menu-card.special .reward {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.stat-card {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+.stat-card i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: var(--text-light);
+    font-size: 0.875rem;
+}
+
+.menu-btn {
+    width: 100%;
+    background-color: white;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.menu-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* 游戏界面 */
+#game-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.game-header {
+    background-color: white;
+    padding: 1rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.game-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.difficulty {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.game-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.hint-cost {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    background-color: var(--danger-color);
+    color: white;
+    border-radius: 50%;
+    width: 1.25rem;
+    height: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.game-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.game-layout {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.sudoku-board-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.sudoku-board {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    gap: 0;
+    border: 2px solid var(--dark-color);
+    width: min(60vw, 60vh);
+    height: min(60vw, 60vh);
+    max-width: 500px;
+    max-height: 500px;
+    background-color: white;
+    box-shadow: var(--shadow-lg);
+}
+
+.sudoku-cell {
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+}
+
+.sudoku-cell:nth-child(3n):not(:nth-child(9n)) {
+    border-right: 2px solid var(--dark-color);
+}
+
+.sudoku-cell:nth-child(n+19):nth-child(-n+27),
+.sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+    border-bottom: 2px solid var(--dark-color);
+}
+
+.sudoku-cell.fixed {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    cursor: default;
+    font-weight: 700;
+    font-size: 1.6rem;
+}
+
+.sudoku-cell.user-filled {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.sudoku-cell.selected {
+    background-color: rgba(99, 102, 241, 0.1);
+}
+
+.sudoku-cell.highlighted {
+    background-color: rgba(99, 102, 241, 0.05);
+}
+
+.sudoku-cell.error {
+    color: var(--danger-color);
+    background-color: rgba(239, 68, 68, 0.1);
+    font-weight: 700;
+}
+
+.sudoku-cell.hint {
+    animation: pulse 1s infinite;
+    color: var(--success-color);
+    font-weight: 700;
+}
+
+.sudoku-cell .notes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    font-size: 0.6rem;
+    font-weight: 400;
+    color: var(--text-light);
+}
+
+.sudoku-cell .note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.number-pad {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 280px;
+}
+
+.number-pad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.number-btn {
+    background-color: white;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+}
+
+.number-btn:hover {
+    background-color: var(--light-color);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.number-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.number-btn.erase {
+    background-color: var(--light-color);
+    color: var(--text-light);
+    padding: 0.8rem;
+    font-size: 1.2rem;
+}
+
+.number-btn.erase:hover {
+    background-color: var(--danger-color);
+    color: white;
+    border-color: var(--danger-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* 自定义数独界面 */
+#custom-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.custom-header {
+    background-color: white;
+    padding: 1rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.custom-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+}
+
+.custom-board-container {
+    margin-bottom: 2rem;
+}
+
+.custom-board .sudoku-cell {
+    background-color: white;
+}
+
+.custom-board .sudoku-cell.filled {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+}
+
+.custom-controls {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+}
+
+.custom-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.custom-actions button {
+    flex: 1;
+}
+
+.custom-info {
+    max-width: 500px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* 游戏说明界面 */
+#help-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.help-header {
+    background-color: white;
+    padding: 1rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.help-content {
+    flex: 1;
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.help-section {
+    margin-bottom: 2rem;
+}
+
+.help-section h2 {
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+}
+
+.help-section p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.help-section ul {
+    margin-left: 1.5rem;
+}
+
+.help-section li {
+    margin-bottom: 0.5rem;
+}
+
+/* 排行榜界面 */
+#leaderboard-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.leaderboard-header {
+    background-color: white;
+    padding: 1rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.leaderboard-content {
+    flex: 1;
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.leaderboard-tabs {
+    display: flex;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+.leaderboard-list {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.leaderboard-tab-content {
+    display: none;
+}
+
+.leaderboard-tab-content.active {
+    display: block;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.leaderboard-item:last-child {
+    border-bottom: none;
+}
+
+.leaderboard-rank {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-right: 1rem;
+}
+
+.leaderboard-rank.gold {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--warning-color);
+}
+
+.leaderboard-rank.silver {
+    background-color: rgba(156, 163, 175, 0.1);
+    color: #6b7280;
+}
+
+.leaderboard-rank.bronze {
+    background-color: rgba(231, 111, 81, 0.1);
+    color: #e76f51;
+}
+
+.leaderboard-user {
+    flex: 1;
+}
+
+.leaderboard-username {
+    font-weight: 600;
+}
+
+.leaderboard-value {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* 模态框 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    transform: scale(0.9);
+    transition: var(--transition);
+}
+
+.modal.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal-header h2 {
+    color: var(--dark-color);
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+/* 语言设置 */
+.language-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.language-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: white;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.language-option:hover {
+    border-color: var(--primary-color);
+}
+
+.language-option.active {
+    border-color: var(--primary-color);
+    background-color: rgba(99, 102, 241, 0.05);
+}
+
+.flag {
+    font-size: 1.5rem;
+}
+
+/* 游戏完成 */
+.complete-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 2rem;
+}
+
+.complete-stats .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.complete-stats .stat i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.complete-stats .stat span {
+    font-weight: 600;
+}
+
+.complete-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.complete-actions button {
+    flex: 1;
+}
+
+/* 暂停游戏 */
+.pause-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* 提示消息 */
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background-color: var(--dark-color);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 1001;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .number-pad {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .custom-actions {
+        flex-direction: column;
+    }
+    
+    .complete-actions {
+        flex-direction: column;
+    }
+    
+    .modal-content {
+        width: 95%;
+    }
+}
+
+/* 趣味数独特殊样式 */
+.sudoku-cell.diagonal-main {
+    background-color: rgba(99, 102, 241, 0.1);
+}
+
+.sudoku-cell.diagonal-anti {
+    background-color: rgba(139, 92, 246, 0.1);
+}
+
+.sudoku-cell.odd-cell {
+    background-color: rgba(243, 244, 246, 0.8);
+    border: 1px solid #e5e7eb;
+}
+
+.sudoku-cell.even-cell {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #e5e7eb;
+}
+
+.sudoku-cell.consecutive-marked {
+    position: relative;
+}
+
+.sudoku-cell.consecutive-marked::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    background-color: var(--warning-color);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.sudoku-cell.windmill-group-1 {
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+.sudoku-cell.windmill-group-2 {
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+.sudoku-cell.windmill-group-3 {
+    background-color: rgba(34, 197, 94, 0.1);
+}
+
+.sudoku-cell.windmill-group-4 {
+    background-color: rgba(168, 85, 247, 0.1);
+}
+
+/* 趣味数独选择界面 */
+.special-sudoku-selection .modal-content {
+    max-width: 800px;
+}
+
+.special-types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.special-type-card {
+    background-color: white;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.special-type-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.special-type-card .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.special-type-card h3 {
+    margin-bottom: 0.5rem;
+    color: var(--dark-color);
+}
+
+.special-type-card p {
+    margin-bottom: 1rem;
+    color: var(--text-light);
+    font-size: 0.875rem;
+}
+
+.difficulty-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.difficulty-badge.easy {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--success-color);
+}
+
+.difficulty-badge.normal {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+.difficulty-badge.hard {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--warning-color);
+}
+
+.difficulty-badge.expert {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--danger-color);
+}
+
+/* 特殊规则说明 */
+.special-rules {
+    text-align: center;
+}
+
+.rule-examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.rule-example {
+    background-color: var(--light-color);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    text-align: center;
+}
+
+.rule-example h4 {
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.rule-example p {
+    font-size: 0.875rem;
+    color: var(--text-light);
+}
+
+/* 杀手数独样式 */
+.sudoku-cell.killer-cage {
+    position: relative;
+}
+
+.sudoku-cell.killer-cage::after {
+    content: attr(data-cage-sum);
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 1px 3px;
+    border-radius: 2px;
+}
+
+.killer-cage-border-top {
+    border-top: 2px solid var(--dark-color);
+}
+
+.killer-cage-border-right {
+    border-right: 2px solid var(--dark-color);
+}
+
+.killer-cage-border-bottom {
+    border-bottom: 2px solid var(--dark-color);
+}
+
+.killer-cage-border-left {
+    border-left: 2px solid var(--dark-color);
+}
+
+/* 连续数独样式 */
+.sudoku-cell.consecutive-vertical::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 8px;
+    background-color: var(--warning-color);
+    border-radius: 2px;
+}
+
+.sudoku-cell.consecutive-horizontal::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -4px;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 4px;
+    background-color: var(--warning-color);
+    border-radius: 2px;
+}
+
+/* 成就模态框样式 */
+.achievements-modal .modal-body {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.achievements-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.achievements-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.achievement-category h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+}
+
+.achievement-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background-color: white;
+    border: 2px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.achievement-item.unlocked {
+    border-color: var(--success-color);
+    background-color: rgba(16, 185, 129, 0.05);
+}
+
+.achievement-item.locked {
+    opacity: 0.7;
+}
+
+.achievement-item .achievement-icon {
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--light-color);
+    font-size: 1.25rem;
+    color: var(--text-light);
+}
+
+.achievement-item.unlocked .achievement-icon {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--success-color);
+}
+
+.achievement-item .achievement-info {
+    flex: 1;
+}
+
+.achievement-item .achievement-info h4 {
+    margin-bottom: 0.25rem;
+    color: var(--dark-color);
+}
+
+.achievement-item .achievement-info p {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.achievement-item .achievement-points {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.achievement-item .achievement-status {
+    color: var(--success-color);
+    font-size: 1.25rem;
+}
+
+/* 当前用户标记 */
+.current-user {
+    position: relative;
+}
+
+.current-user-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 0.625rem;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+/* 排行榜空状态 */
+.leaderboard-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-light);
+}
+
+.leaderboard-empty i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--border-color);
+}
+
+/* 响应式设计 - 更新 */
+@media (max-width: 1024px) {
+    .game-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .sudoku-board {
+        width: min(80vw, 80vh);
+        height: min(80vw, 80vh);
+    }
+    
+    .number-pad {
+        min-width: auto;
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-layout {
+        gap: 1rem;
+    }
+    
+    .sudoku-board {
+        width: min(70vw, 70vh);
+        height: min(70vw, 70vh);
+        max-width: 400px;
+        max-height: 400px;
+    }
+    
+    .sudoku-cell {
+        font-size: 1.2rem;
+    }
+    
+    .sudoku-cell.fixed {
+        font-size: 1.3rem;
+    }
+    
+    .sudoku-cell.user-filled {
+        font-size: 1.2rem;
+    }
+    
+    .number-btn {
+        font-size: 1.2rem;
+        padding: 1rem;
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .custom-actions {
+        flex-direction: column;
+    }
+    
+    .complete-actions {
+        flex-direction: column;
+    }
+    
+    .modal-content {
+        width: 95%;
+    }
+    
+    .special-types-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .rule-examples {
+        grid-template-columns: 1fr;
+    }
+    
+    .achievement-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .achievements-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .game-content {
+        padding: 1rem;
+    }
+    
+    .sudoku-board {
+        width: min(60vw, 60vh);
+        height: min(60vw, 60vh);
+        max-width: 300px;
+        max-height: 300px;
+    }
+    
+    .sudoku-cell {
+        font-size: 1rem;
+    }
+    
+    .sudoku-cell.fixed {
+        font-size: 1.1rem;
+    }
+    
+    .sudoku-cell.user-filled {
+        font-size: 1rem;
+    }
+    
+    .sudoku-cell .notes {
+        font-size: 0.5rem;
+    }
+    
+    .number-btn {
+        font-size: 1rem;
+        padding: 0.8rem;
+    }
+    
+    .number-pad-grid {
+        gap: 0.5rem;
+    }
+}
+
+/* 响应式设计 - 更新 */
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .number-pad {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .custom-actions {
+        flex-direction: column;
+    }
+    
+    .complete-actions {
+        flex-direction: column;
+    }
+    
+    .modal-content {
+        width: 95%;
+    }
+    
+    .special-types-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .rule-examples {
+        grid-template-columns: 1fr;
+    }
+    
+    .achievement-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .achievements-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
